@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Directory</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 20px;
+        }
+        .fulltime {
+            color: green;
+            font-weight: bold;
+        }
+        .parttime {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Employee Directory</h2>
+
+{% if employees %}
+    <ul>
+        {% for emp in employees %}
+            <li>
+                Name: {{ emp.name }} |
+                Job: {{ emp.job }} |
+                Salary: ₹{{ emp.salary }} |
+
+                {% if emp.full_time %}
+                    <span class="fulltime">Full-Time</span>
+                {% else %}
+                    <span class="parttime">Part-Time</span>
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No employees available.</p>
+{% endif %}
+
+</body>
+</html>
